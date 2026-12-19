@@ -1,12 +1,38 @@
 # SmartFarm 🌱
 
-**Farm inputs for less.** SmartFarm helps small-scale farmers in Vhembe, Limpopo spend less on seed, fertilizer and equipment, with a budget planner, supplier price comparison, group buying pools, exact-amount requests and a practice checkout.
+**Smart Farming: Right Inputs, Ready for the Weather.**
+Team **AGRICODERS** · LVH Agri-Hack 2026 · Vhembe, Limpopo
 
-Built for **LVH Agri-Hack 2026**.
+**Live demo:** https://glittering-jelly-1c129d.netlify.app
 
-SmartFarm is a **static, installable web app (PWA)**. There is no backend, database service or account system to set up. Everything runs in the browser and is saved on the device, and it works offline after the first visit.
+SmartFarm gives small-scale farmers the information and buying power of commercial farms. It combines a budget planner, supplier price comparison, group buying pools, exact-amount requests and a practice checkout.
 
-## Features
+This repository is the working **web prototype**. It is a static, installable web app (PWA) with no backend, database service or account system to set up. Everything runs in the browser, is saved on the device, and works offline after the first visit. See [Roadmap](#roadmap) for what is planned beyond the prototype.
+
+## The problem
+
+- Small-scale farmers buy inputs alone at retail prices, so costs stay high.
+- Without affordable soil information, they guess how much seed, fertilizer and water to use.
+- Weather warnings are regional and late, so crops are exposed to storms, hail and drought.
+- Together these cause wasted money, damaged crops and lower yields every season.
+
+| Problem | Root cause (from 5 Whys) |
+|---|---|
+| High input costs | Demand is fragmented and invisible to suppliers |
+| Wasted inputs | No affordable, local soil and crop information |
+| Weather losses | Warnings are not tied to a farm, crop stage or action |
+
+## The solution
+
+- **Pool:** a marketplace combines farmers' orders into bulk buys and shows suppliers the demand.
+- **Warn:** farm-specific alerts say what is coming and what to do (planned channels: app, SMS, WhatsApp).
+- **Advise:** crop-specific seed, fertilizer, lime and water suggestions, checked against local guidelines.
+- **Sense (optional):** shared sensor kits for a farmer group add real soil readings.
+
+**For farmers:** see soil conditions and get alerts before bad weather hits, waste less by following suggested amounts, and pay less through bulk pricing.
+**For suppliers:** list goods, take orders and see bulk demand across Vhembe.
+
+## Features in this prototype
 
 - **Farm plan:** seed and fertilizer needs worked out from your crop, farm size and sensor readings (soil moisture, pH, N/P/K, temperature, humidity).
 - **Weather alerts:** a 7-day forecast with warnings for hail, strong wind and heavy rain, each with suggested actions.
@@ -99,6 +125,33 @@ tests/engine.test.js    unit tests for the farm engine
 - **Settings > Accounts > Erase my data and start again** wipes the device copy.
 - Data lives on **one device only**. There is no sync between phones, or between a farmer and a supplier on different devices.
 - To go multi-device later, keep the same `SFDB` interface and back it with a real service.
+
+## Roadmap
+
+The full proposed system goes beyond this prototype. In the prototype, sensor readings and some data are sample data, and data is stored on one device only.
+
+| Layer | Plan |
+|---|---|
+| Field / IoT | ESP32 microcontroller sending readings over Wi-Fi or GSM from soil moisture, pH, NPK and DHT22 temperature/humidity sensors |
+| Backend | Supabase (PostgreSQL) for sensor, farm profile, marketplace and order data |
+| Weather | OpenWeatherMap forecasts linked to each farm's GPS location |
+| Channels | Web dashboard (this prototype), a Flutter mobile app, and SMS/WhatsApp alerts |
+| Hosting | Netlify |
+
+### Estimated costs and return
+
+Planning estimates only; confirm with supplier quotes.
+
+| Item | Estimated cost (ZAR) |
+|---|---|
+| Sensor kit per farm (ESP32, moisture, pH, NPK, DHT22) | R2,000 – R4,000 once-off |
+| Enclosure, power and cabling | R300 – R600 once-off |
+| GSM data (per farm) | R50 – R100 per month |
+| Supabase, hosting and domain | R0 – R500 per month |
+| OpenWeatherMap forecast API | Free tier |
+
+- **Farmers:** pooled bulk buying lowers input costs (for example 10% off R20,000 is R2,000), and right-sized inputs plus early alerts cut waste and crop loss. A sensor kit could pay for itself in 1–2 seasons.
+- **Suppliers:** direct reach to farmers across Vhembe and visibility of bulk demand.
 
 ## Deployment
 
